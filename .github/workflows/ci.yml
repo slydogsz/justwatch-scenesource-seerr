@@ -31,8 +31,12 @@ jobs:
       - name: Firefox lint
         run: npx --yes web-ext@latest lint --source-dir dist/firefox --output text
 
+      # Branded Google Chrome 137+ ignores --load-extension, and the runner's
+      # /usr/bin/google-chrome is branded, so use Chrome for Testing instead.
       - name: Chromium end-to-end test
-        run: node tests/e2e-chrome.mjs
+        run: |
+          npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/cft"
+          CHROME_PATH="$(find "$RUNNER_TEMP/cft" -type f -path '*chrome-linux64/chrome' | head -n 1)" node tests/e2e-chrome.mjs
 
       # Firefox on ubuntu-latest is a snap build, which can be awkward for web-ext
       # temporary profiles; treat it as informative so it does not block the build.
