@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #211b2b;
+  background: #f8f6fb;
+}
+
+* { box-sizing: border-box; }
+body { width: 360px; margin: 0; }
+main { padding: 17px; }
+header { display: flex; align-items: center; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid #ded7e8; }
+header img { flex: 0 0 32px; }
+h1 { margin: 0; font-size: 15px; line-height: 1.25; }
+section { padding: 14px 0 13px; }
+.eyebrow { margin: 0 0 5px; color: #61566d; font: 700 11px/1.3 "Segoe UI", sans-serif; text-transform: uppercase; }
+.title { min-height: 22px; margin: 0; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+form { display: grid; gap: 8px; }
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+label { font-size: 13px; font-weight: 700; }
+input { width: 100%; padding: 9px 10px; border: 1px solid #978ba5; border-radius: 4px; background: #fff; color: #211b2b; font: 13px "Segoe UI", sans-serif; }
+.http-warning { margin: -2px 0 0; color: #73551a; font: 12px/1.35 "Segoe UI", sans-serif; }
+input:focus-visible, button:focus-visible { outline: 3px solid #e4b82d; outline-offset: 2px; }
+button { border: 0; border-radius: 4px; padding: 9px 12px; font: 700 13px "Segoe UI", sans-serif; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+.primary { background: #6937b9; color: #fff; }
+.primary:hover:not(:disabled) { background: #572c9b; }
+#status { min-height: 16px; margin: 8px 0 0; color: #574668; font: 12px/1.35 "Segoe UI", sans-serif; }
+footer { display: flex; justify-content: flex-end; border-top: 1px solid #ded7e8; padding-top: 8px; }
+footer button { padding: 5px 0 0 8px; background: transparent; color: #574668; font: 12px "Segoe UI", sans-serif; text-decoration: underline; }

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JustWatch &amp; SceneSource Add to Seerr</title>
+    <meta name="description" content="A Chrome, Edge and Firefox extension that opens a JustWatch title or a SceneSource post in your Seerr instance.">
+    <meta property="og:title" content="JustWatch &amp; SceneSource Add to Seerr">
+    <meta property="og:description" content="Open a movie or TV show in your Seerr instance straight from JustWatch or SceneSource.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/promo/marquee-1400x560.png">
+    <link rel="icon" type="image/png" href="assets/icon-32.png">
+    <style>
+      :root {
+        color-scheme: light;
+        --plum: #38264d; --purple: #6937b9; --purple-hover: #572c9b; --ink: #241b32;
+        --muted: #675c73; --line: #d9d0e5; --content: #f2edf8; --bg: #2a1747; --gold: #f0b429;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: var(--purple); }
+      .hero {
+        padding: 72px 20px 84px; text-align: center; color: #fff;
+        background: radial-gradient(120% 120% at 88% 0%, #7a48d1 0%, #4a2a8c 42%, #1c1130 100%);
+      }
+      .hero-inner { max-width: 840px; margin: 0 auto; }
+      .app-icon { width: 96px; height: 96px; margin: 0 auto 22px; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.4)); }
+      h1 { margin: 0 0 14px; font: 700 clamp(30px, 5vw, 46px)/1.1 "Trebuchet MS", "Segoe UI", sans-serif; letter-spacing: -0.5px; }
+      .lead { margin: 0 auto 28px; max-width: 640px; font-size: clamp(17px, 2.2vw, 20px); color: #e4d8fa; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .btn {
+        display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 15px;
+        text-decoration: none; transition: background 0.15s, transform 0.15s;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn.primary { background: var(--gold); color: #1c1130; }
+      .btn.primary:hover { background: #ffc84a; }
+      .btn.secondary { background: var(--purple); color: #fff; border: 1px solid #a47be6; }
+      .btn.secondary:hover { background: #7a48d1; }
+      .btn.ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+      .btn.ghost:hover { background: rgba(255, 255, 255, 0.16); }
+      .btn.solid { background: var(--purple); color: #fff; font-size: 14px; padding: 10px 16px; align-self: flex-start; }
+      .btn.solid:hover { background: var(--purple-hover); }
+      main { max-width: 1060px; margin: 0 auto; padding: 0 20px 56px; }
+      .panel {
+        margin-top: -40px; position: relative; background: var(--content); border-radius: 16px;
+        padding: 38px clamp(20px, 4vw, 48px) 46px; box-shadow: 0 20px 60px rgba(10, 6, 20, 0.45);
+      }
+      section + section { margin-top: 48px; }
+      h2 { margin: 0 0 8px; color: var(--plum); font: 700 26px/1.2 "Trebuchet MS", "Segoe UI", sans-serif; }
+      .sub { margin: 0 0 22px; color: var(--muted); }
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+      .card h3 { margin: 0 0 6px; color: var(--plum); font-size: 17px; }
+      .card p { margin: 0; font-size: 14.5px; color: #3c3348; }
+      code { padding: 1px 5px; border-radius: 4px; background: #e6ddf3; font: 13.5px Consolas, "SFMono-Regular", monospace; color: #2c2140; overflow-wrap: anywhere; }
+      .shot { margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(23, 14, 35, 0.12); }
+      .shot img { width: 100%; }
+      .caption { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; }
+      .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+      .gallery figure { margin: 0; }
+      .gallery .caption { margin: 8px 0 0; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--plum); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+      td code { background: #ece4f7; }
+      .install { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+      .install .card { display: flex; flex-direction: column; gap: 10px; }
+      ol.steps { margin: 0; padding-left: 22px; font-size: 14.5px; }
+      ol.steps li { margin: 5px 0; }
+      .note { margin: 18px 0 0; padding: 12px 14px; border-left: 4px solid var(--gold); background: #fff8e6; border-radius: 0 8px 8px 0; font-size: 14px; }
+      footer { padding: 30px 20px 44px; text-align: center; color: #cbbce6; font-size: 13.5px; }
+      footer a { color: #fff; }
+      footer p { margin: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <img class="app-icon" src="assets/icon-128.png" alt="" width="96" height="96">
+        <h1>JustWatch &amp; SceneSource Add to Seerr</h1>
+        <p class="lead">Open a movie or TV show in your Seerr instance straight from the page you are browsing.</p>
+        <div class="actions">
+          <a class="btn primary" href="downloads/justwatch-scenesource-add-to-seerr-chrome.zip">Download for Chrome &amp; Edge</a>
+          <a class="btn secondary" href="downloads/justwatch-scenesource-add-to-seerr-firefox.zip">Download for Firefox</a>
+          <a class="btn ghost" href="https://github.com/slydogsz/justwatch-scenesource-seerr">Source on GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="panel">
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading">What it does</h2>
+          <p class="sub">An &ldquo;Open in Seerr&rdquo; button wherever you are looking at a title.</p>
+          <div class="features">
+            <article class="card">
+              <h3>JustWatch</h3>
+              <p>A floating <strong>Open in Seerr</strong> button on every movie and TV title page.</p>
+            </article>
+            <article class="card">
+              <h3>SceneSource</h3>
+              <p>A button next to every post title on scnsrc.me &mdash; homepage, category, archive and search pages, and single posts.</p>
+            </article>
+            <article class="card">
+              <h3>Clean search queries</h3>
+              <p>Release tags, codecs and episode markers are stripped before searching, so <code>The Gilded Age S04E01 &hellip; 1080p AMZN WEB-DL &hellip; H.264-FLUX</code> searches for <code>The Gilded Age</code>.</p>
+            </article>
+            <article class="card">
+              <h3>Popup &amp; settings</h3>
+              <p>The toolbar popup shows the title on the current page and opens Seerr in one click. Each site can be toggled on or off, and your Seerr URL is easy to change.</p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="screens-heading">
+          <h2 id="screens-heading">Screenshots</h2>
+          <p class="sub">Every button opens your Seerr search page in a new tab &mdash; pick the match and request it.</p>
+          <figure class="shot">
+            <img src="assets/screenshots/01-scenesource-posts.png" alt="SceneSource listing with an Open in Seerr button next to every post title" width="1280" height="800" loading="lazy">
+          </figure>
+          <p class="caption">SceneSource: an <strong>Open in Seerr</strong> button next to every post, right after the title.</p>
+          <div class="gallery">
+            <figure>
+              <div class="shot"><img src="assets/screenshots/02-justwatch-button.png" alt="JustWatch title page with the floating Open in Seerr button" width="1280" height="800" loading="lazy"></div>
+              <p class="caption">JustWatch: the floating button on every title page.</p>
+            </figure>
+            <figure>
+              <div class="shot"><img src="assets/screenshots/03-settings.png" alt="Extension settings page with the Seerr URL and per-site toggles" width="1280" height="800" loading="lazy"></div>
+              <p class="caption">Settings: your Seerr URL and a toggle per site.</p>
+            </figure>
+            <figure>
+              <div class="shot"><img src="assets/screenshots/04-popup.png" alt="Toolbar popup showing the current title and an Open in Seerr button" width="1280" height="800" loading="lazy"></div>
+              <p class="caption">Toolbar popup: the current title and one-click search.</p>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="how-heading">
+          <h2 id="how-heading">How it works</h2>
+          <div class="features">
+            <article class="card">
+              <h3>1. Browse as usual</h3>
+              <p>Open a JustWatch title page or a SceneSource post. The extension adds its button to the page.</p>
+            </article>
+            <article class="card">
+              <h3>2. Click Open in Seerr</h3>
+              <p>A new tab opens <code>https://shows.ellercomp.com/search?query=&lt;cleaned title&gt;</code> &mdash; or your own Seerr address, if you changed it.</p>
+            </article>
+            <article class="card">
+              <h3>3. Request the title</h3>
+              <p>Choose the matching movie or show in Seerr and submit the request. No API key and no sign-in inside the extension.</p>
+            </article>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>SceneSource post title</th><th>Seerr search query</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>The Gilded Age S04E01 Ring the Bells 1080p AMZN WEB-DL DDP5.1 Atmos H.264-FLUX</code></td><td><code>The Gilded Age</code></td></tr>
+                <tr><td><code>Maigret 2025 S02E03 Maigrets Revolver Part 1 1080p AMZN WEB-DL DDP5.1 H.264-playWEB</code></td><td><code>Maigret 2025</code></td></tr>
+                <tr><td><code>Resident Evil 2026 AMZN WEB H264-MUSiCANA</code></td><td><code>Resident Evil 2026</code></td></tr>
+                <tr><td><code>Downton Abbey The Grand Finale 2025 1080p BluRay H264-RiSEHD</code></td><td><code>Downton Abbey The Grand Finale 2025</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Season and episode formats such as <code>S04E01</code>, <code>S04</code>, <code>1x02</code> and <code>Season 4</code>, plus dot-separated scene names, are recognised. Cleanup is heuristic &mdash; you can always edit the query in Seerr&rsquo;s search box.</p>
+        </section>
+
+        <section aria-labelledby="install-heading">
+          <h2 id="install-heading">Install</h2>
+          <p class="sub">Download the zip for your browser and load it as below. Store listings are on the way.</p>
+          <div class="install">
+            <article class="card">
+              <h3>Chrome &amp; Edge</h3>
+              <ol class="steps">
+                <li>Download the zip and unzip it into a folder.</li>
+                <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and turn on <strong>Developer mode</strong>.</li>
+                <li>Click <strong>Load unpacked</strong> and select the folder you unzipped (the one containing <code>manifest.json</code>).</li>
+                <li>Disable the original JustWatch Add to Seerr extension if you still have it, so you don&rsquo;t get two buttons.</li>
+              </ol>
+              <a class="btn solid" href="downloads/justwatch-scenesource-add-to-seerr-chrome.zip">Download for Chrome &amp; Edge</a>
+            </article>
+            <article class="card">
+              <h3>Firefox</h3>
+              <ol class="steps">
+                <li>Download the zip and unzip it into a folder.</li>
+                <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+                <li>Click <strong>Load Temporary Add-on&hellip;</strong> and choose <code>manifest.json</code> in the folder you unzipped.</li>
+                <li>For a permanent install, use a signed build from addons.mozilla.org, or Firefox Developer Edition / Nightly / ESR with <code>xpinstall.signatures.required</code> set to <code>false</code>.</li>
+              </ol>
+              <a class="btn solid" href="downloads/justwatch-scenesource-add-to-seerr-firefox.zip">Download for Firefox</a>
+            </article>
+          </div>
+          <p class="note">The Seerr URL comes pre-filled with <code>https://shows.ellercomp.com/</code>. Change it to your own Seerr in the toolbar popup, the extension settings page, or the dialog that appears if the field is cleared. Addresses without a scheme are normalised automatically; LAN, IP and local addresses default to <code>http://</code>.</p>
+        </section>
+
+        <section aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading">Privacy</h2>
+          <p>The extension collects no data. It stores only your Seerr URL and button preferences in your browser&rsquo;s local extension storage, and sends the search query only to the Seerr server you configure. There is no analytics, no tracking, no advertising and no remote code.</p>
+          <p><a href="privacy-policy.html">Read the full privacy policy</a></p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        <a href="privacy-policy.html">Privacy policy</a> &middot;
+        <a href="https://github.com/slydogsz/justwatch-scenesource-seerr">Source code</a> &middot;
+        <a href="https://github.com/slydogsz/justwatch-scenesource-seerr/releases">Releases</a> &middot;
+        <a href="https://github.com/slydogsz/justwatch-scenesource-seerr/blob/main/LICENSE">MIT License</a>
+      </p>
+      <p>JustWatch &amp; SceneSource Add to Seerr is not affiliated with or endorsed by JustWatch, SceneSource or Seerr.<br>Built on the MIT-licensed JustWatch Add to Seerr extension.</p>
+    </footer>
+  </body>
+</html>

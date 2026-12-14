@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: #322044;
+  color: #241b32;
+  --purple: #6937b9;
+  --purple-hover: #572c9b;
+  --plum: #38264d;
+  --line: #d9d0e5;
+  --muted: #675c73;
+  --content: #f2edf8;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 600px) minmax(0, 1fr);
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #322044;
+}
+body::before, body::after { content: ""; min-height: 100vh; background: #322044; }
+body::before { grid-column: 1; grid-row: 1; }
+body::after { grid-column: 3; grid-row: 1; }
+main {
+  grid-column: 2;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 54px 34px;
+  background: var(--content);
+  box-shadow: 0 0 32px #170e2340;
+}
+header { display: flex; align-items: center; gap: 14px; padding-bottom: 23px; border-bottom: 1px solid var(--line); }
+header img { flex: 0 0 40px; }
+.product-name { margin: 0 0 4px; color: var(--muted); font: 700 12px/1.3 "Segoe UI", sans-serif; }
+h1 { margin: 0; color: var(--plum); font-size: 24px; font-weight: 700; }
+form { display: grid; gap: 11px; max-width: 490px; padding-top: 25px; }
+label { color: var(--plum); font-size: 14px; font-weight: 700; }
+input {
+  box-sizing: border-box; width: 100%; padding: 11px 12px;
+  border: 1px solid #a99bb9; border-radius: 4px; background: #fff;
+  color: #241b32; font: 15px "Segoe UI", sans-serif;
+}
+input::placeholder { color: #8a8093; }
+input:focus-visible, button:focus-visible { outline: 3px solid #e1b936; outline-offset: 2px; }
+.http-warning { margin: -3px 0 0; color: #73551a; font: 12px/1.4 "Segoe UI", sans-serif; }
+.hint { margin: -3px 0 0; color: var(--muted); font: 12px/1.4 "Segoe UI", sans-serif; }
+#status { min-height: 1.3em; margin: 0; color: #554365; font-size: 13px; }
+.preference { max-width: 490px; margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line); }
+.checkbox-label { display: flex; align-items: flex-start; gap: 10px; }
+.checkbox-label input { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--purple); }
+.description { margin: 8px 0 0 27px; color: var(--muted); font: 13px/1.45 "Segoe UI", sans-serif; }
+#overlay-status, #scnsrc-status, .preference-status { min-height: 1.3em; margin: 6px 0 0 27px; color: #554365; font-size: 13px; }
+
+@media (max-width: 680px) {
+  body { display: block; background: var(--content); }
+  body::before, body::after { display: none; }
+  main { min-height: 100vh; padding: 34px 20px; }
+  h1 { font-size: 21px; }
+}

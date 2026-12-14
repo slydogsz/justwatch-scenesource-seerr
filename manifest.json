@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "JustWatch & SceneSource Add to Seerr",
+  "version": "0.3.0",
+  "description": "Open a JustWatch title or a SceneSource post in your configured Seerr instance.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://justwatch.com/*",
+    "https://*.justwatch.com/*",
+    "https://www.scnsrc.me/*",
+    "https://scnsrc.me/*",
+    "http://www.scnsrc.me/*",
+    "http://scnsrc.me/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://justwatch.com/*",
+        "https://*.justwatch.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/registry.js",
+        "src/sites/justwatch.js",
+        "src/engine.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.scnsrc.me/*",
+        "https://scnsrc.me/*",
+        "http://www.scnsrc.me/*",
+        "http://scnsrc.me/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/registry.js",
+        "src/sites/scnsrc.js",
+        "src/engine.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "justwatch-scenesource-add-to-seerr@ellercomp.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

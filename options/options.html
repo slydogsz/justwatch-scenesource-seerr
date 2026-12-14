@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JustWatch &amp; SceneSource Add to Seerr Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="../icons/icon-48.png" alt="" width="40" height="40">
+        <div>
+          <p class="product-name">JustWatch &amp; SceneSource Add to Seerr</p>
+          <h1>Seerr connection</h1>
+        </div>
+      </header>
+      <form id="settings-form">
+        <label for="seerr-url">Seerr base URL</label>
+        <input id="seerr-url" name="seerr-url" type="text" inputmode="url" spellcheck="false" autocomplete="url" placeholder="https://seerr.example/">
+        <p class="hint">Saves automatically when you leave this field or press Enter.</p>
+        <p id="http-warning" class="http-warning" role="note" hidden>This connection is unencrypted. Use only on a network you trust.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <div id="site-settings"></div>
+    </main>
+    <script src="../src/core.js"></script>
+    <script src="../src/registry.js"></script>
+    <script src="../src/sites-loader.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
