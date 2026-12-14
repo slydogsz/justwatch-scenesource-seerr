@@ -48,6 +48,8 @@ const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "jw-seerr-e2e-"));
 const args = [
   "--headless=new",
   "--disable-gpu",
+  // Ubuntu 24.04 restricts unprivileged user namespaces, which breaks the Chrome sandbox on CI.
+  ...(process.platform === "linux" ? ["--no-sandbox"] : []),
   "--no-first-run",
   "--no-default-browser-check",
   "--disable-background-networking",
@@ -151,7 +153,10 @@ try {
     if (!fs.existsSync(portFile)) return null;
     const [port, webSocketPath] = fs.readFileSync(portFile, "utf8").trim().split(/\r?\n/);
     return port && webSocketPath ? { port, webSocketPath } : null;
-  }, { timeout: 15000, label: "Chrome DevTools port" });
+  }, { timeout: 15000, label: "Chrome DevTools port" }).catch((error) => {
+    console.error(`Chrome log:\n${chromeLog.trim() || "(empty)"}`);
+    throw error;
+  });
 
   cdp = new Cdp(`ws://127.0.0.1:${devToolsPort.port}${devToolsPort.webSocketPath}`);
   await cdp.open();
