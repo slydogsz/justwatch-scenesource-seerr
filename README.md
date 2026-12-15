@@ -18,7 +18,7 @@ with SceneSource support added alongside JustWatch.
 - **Clean search queries** – SceneSource release tags are stripped before searching Seerr, so a
   post titled `The Gilded Age S04E01 Ring the Bells 1080p AMZN WEB-DL DDP5.1 Atmos H.264-FLUX`
   opens a Seerr search for `The Gilded Age`, and `Resident Evil 2026 AMZN WEB H264-MUSiCANA`
-  opens a search for `Resident Evil 2026`.
+  opens a search for `Resident Evil`.
 - **Pluggable sites** – every site is one small adapter file in `src/sites/`. The engine, popup,
   settings page and build pick it up from there (see [Adding Another Site](#adding-another-site)).
 - **No API key or account setup** – clicking a button opens Seerr's own search page
@@ -36,11 +36,11 @@ with SceneSource support added alongside JustWatch.
 | SceneSource post title | Seerr search query |
 | --- | --- |
 | `The Gilded Age S04E01 Ring the Bells 1080p AMZN WEB-DL DDP5.1 Atmos H.264-FLUX` | `The Gilded Age` |
-| `Maigret 2025 S02E03 Maigrets Revolver Part 1 1080p AMZN WEB-DL DDP5.1 H.264-playWEB` | `Maigret 2025` |
+| `Maigret 2025 S02E03 Maigrets Revolver Part 1 1080p AMZN WEB-DL DDP5.1 H.264-playWEB` | `Maigret` |
 | `Squid Game The Challenge S02 Part 1 1080p WEB h264-EDITH` | `Squid Game The Challenge` |
 | `The Witcher S04 1080p NF WEB-DL DDP5.1 Atmos H.264-FLUX` | `The Witcher` |
-| `Resident Evil 2026 AMZN WEB H264-MUSiCANA` | `Resident Evil 2026` |
-| `Downton Abbey The Grand Finale 2025 1080p BluRay H264-RiSEHD` | `Downton Abbey The Grand Finale 2025` |
+| `Resident Evil 2026 AMZN WEB H264-MUSiCANA` | `Resident Evil` |
+| `Downton Abbey The Grand Finale 2025 1080p BluRay H264-RiSEHD` | `Downton Abbey The Grand Finale` |
 
 Recognised TV formats include `S04E01`, `S04` (season packs), `S01E01E02`, `1x02`, and
 `Season 4`. Dot-separated scene names are supported too. Movie and TV category links on each post
@@ -138,8 +138,7 @@ for the store dashboards is
   automatically. This matches the original JustWatch extension's no-API-key design and means
   requests are made by your own logged-in Seerr session.
 - Talk-show episodes posted without an `SxxExx` marker (for example
-  `Seth Meyers 2025 08 14 Pierce Brosnan 1080p WEB h264-JOAN`) keep the date/guest in the query;
-  TMDB search normally still finds the show, and you can edit the query in Seerr's search box.
+  `Seth Meyers 2025 08 14 Pierce Brosnan 1080p WEB h264-JOAN`) are cut at the year, so only the show name is searched.
 - Cleanup is heuristic. If an unusual title is shortened incorrectly, edit the query in Seerr's
   search box before requesting.
 

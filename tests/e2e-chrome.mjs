@@ -248,11 +248,11 @@ try {
   assert.equal(buttons[0].aria, "Open The Gilded Age in Seerr");
 
   const bySlug = (slug) => buttons.find((button) => button.prevHref.includes(slug));
-  assert.equal(bySlug("resident-evil-2026-web-h264-musicana").title, "Search Seerr for “Resident Evil 2026”");
-  assert.equal(bySlug("resident-evil-2026-2160p-it-web-dl-ddp-5-1-atmos-dv-h-265-chdweb").title, "Search Seerr for “Resident Evil 2026”");
-  assert.equal(bySlug("maigret-2025-s02e03").title, "Search Seerr for “Maigret 2025”");
-  assert.equal(bySlug("scorpion-2026-1080p").title, "Search Seerr for “Scorpion 2026”");
-  assert.equal(bySlug("beware-boiuna-2026-720p").title, "Search Seerr for “Beware Boiuna 2026”");
+  assert.equal(bySlug("resident-evil-2026-web-h264-musicana").title, "Search Seerr for “Resident Evil”");
+  assert.equal(bySlug("resident-evil-2026-2160p-it-web-dl-ddp-5-1-atmos-dv-h-265-chdweb").title, "Search Seerr for “Resident Evil”");
+  assert.equal(bySlug("maigret-2025-s02e03").title, "Search Seerr for “Maigret”");
+  assert.equal(bySlug("scorpion-2026-1080p").title, "Search Seerr for “Scorpion”");
+  assert.equal(bySlug("beware-boiuna-2026-720p").title, "Search Seerr for “Beware Boiuna”");
   assert.equal(bySlug("it-welcome-to-derry-s00e01").title, "Search Seerr for “It Welcome to Derry”");
 
   const extensionId = await findExtensionId();
@@ -269,8 +269,8 @@ try {
 
   const expectedClicks = [
     [0, "https://seerr.example.com/search?query=The+Gilded+Age"],
-    [buttons.findIndex((button) => button.title === "Search Seerr for “Resident Evil 2026”"), "https://seerr.example.com/search?query=Resident+Evil+2026"],
-    [buttons.findIndex((button) => button.title === "Search Seerr for “Maigret 2025”"), "https://seerr.example.com/search?query=Maigret+2025"],
+    [buttons.findIndex((button) => button.title === "Search Seerr for “Resident Evil”"), "https://seerr.example.com/search?query=Resident+Evil"],
+    [buttons.findIndex((button) => button.title === "Search Seerr for “Maigret”"), "https://seerr.example.com/search?query=Maigret"],
   ];
   for (const [index, expectedUrl] of expectedClicks) {
     const openedUrl = await clickButton(page, index);
@@ -288,7 +288,7 @@ try {
     const snapshot = await buttonSnapshot(page);
     return snapshot.length === 18 ? snapshot : null;
   }, { label: "button on dynamically added post" });
-  assert.equal(buttons[17].title, "Search Seerr for “Dynamic Test Movie 2026”");
+  assert.equal(buttons[17].title, "Search Seerr for “Dynamic Test Movie”");
   await evaluate(cdp, page.sessionId, `document.querySelector(".content").lastElementChild.remove()`);
   await waitFor(async () => (await buttonSnapshot(page)).length === 17, { label: "button cleanup after post removal" });
 

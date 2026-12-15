@@ -208,6 +208,17 @@
     return match ? Number(match[1]) : null;
   }
 
+  // Seerr finds nothing when the release year is part of the search text, so cut the
+  // last year and anything after it. A name that is only a year ("1923") is kept, and so
+  // is a year too far ahead to be a release year ("Blade Runner 2049").
+  function withoutReleaseYear(name) {
+    const latest = new Date().getFullYear() + 1;
+    const years = [...name.matchAll(/\s[(\[]?((?:19|20)\d\d)[)\]]?(?=\s|$)/g)]
+      .filter((match) => Number(match[1]) <= latest);
+    const last = years[years.length - 1];
+    return (last && cleanSceneSourceName(name.slice(0, last.index))) || name;
+  }
+
   // Turns a SceneSource release title ("The Gilded Age S04E01 Ring the Bells 1080p AMZN
   // WEB-DL DDP5.1 Atmos H.264-FLUX") into something Seerr's search can match ("The Gilded Age").
   function parseSceneSourceTitle(rawTitle, options = {}) {
@@ -268,7 +279,7 @@
     }
 
     result.yearHint = yearFromSceneSourceName(rawName || name);
-    result.query = cleanSceneSourceName(name) || original;
+    result.query = withoutReleaseYear(cleanSceneSourceName(name) || original);
 
     if (!result.mediaType) {
       if (options.isTv) result.mediaType = "tv";
