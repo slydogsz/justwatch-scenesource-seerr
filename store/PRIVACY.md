@@ -25,15 +25,22 @@ release tags from it (for SceneSource), and builds a Seerr search link such as
 tab. The request goes directly from your browser to the Seerr server you configured; the
 extension does not send the title anywhere else.
 
+## Optional sign-in
+
+If you sign in from the settings page, your user name and password are sent directly to the Seerr
+server you entered, and nowhere else. The extension does not save them. Your browser keeps the
+session cookie that Seerr returns. Over plain HTTP the password travels unencrypted.
+
 ## What the extension does not do
 
-- No analytics, tracking, cookies, advertising or fingerprinting.
+- No analytics, tracking, tracking cookies, advertising or fingerprinting.
 - No data is collected, sold, rented or shared by the developer.
 - No remote code is loaded; all code is contained in the extension package.
-- No account or sign-in is needed.
+- No account is needed. Signing in to your own Seerr server is optional.
 
 ## Permissions
 
+- **Access to your Seerr server** — requested only when you sign in or out, for that host.
 - **Storage** — remembers your Seerr URL and button preferences.
 - **Access to justwatch.com and scnsrc.me** — lets the extension add its buttons to those pages
   and read the page title or post titles to build the Seerr search link. Page content is read

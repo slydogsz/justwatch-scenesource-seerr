@@ -145,7 +145,7 @@
     input.required = true;
     input.spellcheck = false;
     input.autocomplete = "url";
-    input.placeholder = core.defaultSeerrBaseUrl;
+    input.placeholder = "192.168.1.10:5055 or https://seerr.example.com";
     label.append(input);
     const warning = document.createElement("p");
     warning.className = "warning";

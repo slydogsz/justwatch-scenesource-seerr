@@ -43,7 +43,7 @@ becomes "Resident Evil 2026". Season and episode markers (S04E01, S02, 1x02, Sea
 
 WORKS WITH YOUR OWN SEERR
 
-Enter your Seerr base URL once. The extension comes pre-filled with https://shows.ellercomp.com/ — change it to your own server any time in the popup, the settings page or the first-run dialog. The URL is stored only in your browser. The toolbar popup shows the title on the current page and opens Seerr in one click, and each site's buttons can be switched on or off separately in the settings.
+Enter your Seerr base URL once. Type a URL, host name or IP address and port in the settings page, the popup or the first-run dialog. Signing in to Seerr from the settings page is optional, and your password is not saved. The URL is stored only in your browser. The toolbar popup shows the title on the current page and opens Seerr in one click, and each site's buttons can be switched on or off separately in the settings.
 
 PRIVACY
 
@@ -113,7 +113,7 @@ you tick any data-collection category.
 Not required — there is no sign-in. If you want to add a note for reviewers:
 
 ```
-No account or API key is required. After installing, open a JustWatch title page (for example https://www.justwatch.com/us/tv-show/the-gilded-age) to see the floating "Open in Seerr" button, or https://www.scnsrc.me/ to see a button next to every post title. Buttons open https://shows.ellercomp.com/search?query=<title> in a new tab by default; the Seerr URL can be changed in the popup or the extension settings.
+No account or API key is required. After installing, open a JustWatch title page (for example https://www.justwatch.com/us/tv-show/the-gilded-age) to see the floating "Open in Seerr" button, or https://www.scnsrc.me/ to see a button next to every post title. Buttons open <your Seerr URL>/search?query=<title> in a new tab; the first click asks for the URL.
 ```
 
 ## What's new (release notes for updates)

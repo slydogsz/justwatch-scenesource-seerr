@@ -6,8 +6,8 @@ const require = createRequire(import.meta.url);
 const core = require("../src/core.js");
 
 test("resolveSeerrBaseUrl falls back to the configured default only when nothing is stored", () => {
-  assert.equal(core.resolveSeerrBaseUrl(undefined), "https://shows.ellercomp.com/");
-  assert.equal(core.resolveSeerrBaseUrl(null), "https://shows.ellercomp.com/");
+  assert.equal(core.resolveSeerrBaseUrl(undefined), "");
+  assert.equal(core.resolveSeerrBaseUrl(null), "");
   assert.equal(core.resolveSeerrBaseUrl(""), "");
   assert.equal(core.resolveSeerrBaseUrl("  http://shows.ellercomp.com/  "), "http://shows.ellercomp.com/");
 });
@@ -183,4 +183,14 @@ test("empty and whitespace titles are handled", () => {
   });
   assert.equal(core.parseSceneSourceTitle("   ").query, "");
   assert.equal(core.sceneSourceSearchQuery("  The Gilded Age S04E01 Ring the Bells 1080p WEB-DL H264-GRP  "), "The Gilded Age");
+});
+
+test("address and port fields combine into one base URL", () => {
+  assert.equal(core.composeSeerrUrl("192.168.1.10", "5055"), "http://192.168.1.10:5055/");
+  assert.equal(core.composeSeerrUrl("seerr.example.com", ""), "https://seerr.example.com/");
+  assert.equal(core.composeSeerrUrl("https://seerr.example.com/seerr", "8443"), "https://seerr.example.com:8443/seerr/");
+  assert.equal(core.composeSeerrUrl("http://host:80", "5055"), "http://host:5055/");
+  assert.equal(core.composeSeerrUrl("", "5055"), "");
+  assert.throws(() => core.composeSeerrUrl("host", "99999"), /Port/);
+  assert.throws(() => core.composeSeerrUrl("host", "abc"), /Port/);
 });

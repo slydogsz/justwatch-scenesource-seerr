@@ -23,8 +23,10 @@ with SceneSource support added alongside JustWatch.
   settings page and build pick it up from there (see [Adding Another Site](#adding-another-site)).
 - **No API key or account setup** – clicking a button opens Seerr's own search page
   (`/search?query=...`) in a new tab. You stay in control and submit the request inside Seerr.
-- **Pre-configured Seerr URL** – defaults to `https://shows.ellercomp.com/` (Seerr's configured
-  application URL). Change it any time in the popup, settings page, or first-run dialog.
+- **Your own server** – enter a URL, host name or IP address with an optional port. Nothing is
+  pre-filled.
+- **Optional sign-in** – sign in with a Seerr or Jellyfin/Emby account from the settings page. The
+  password is not saved. Plex users sign in on the Seerr page.
 - **Toolbar popup** – shows the current JustWatch title, or the current SceneSource post when a
   single post is open. On SceneSource listing pages with many posts it points you to the buttons.
 - **Independent toggles** – one show/hide toggle per site in the extension settings.
@@ -127,9 +129,7 @@ for the store dashboards is
   cleaned title and can open Seerr too. On a listing page with multiple posts, use the per-post
   buttons.
 - **Changing the Seerr URL** – edit it in the toolbar popup, the extension settings page, or the
-  dialog that appears if the URL has been cleared. The default is
-  `https://shows.ellercomp.com/`; if you need plain HTTP, enter `http://shows.ellercomp.com/`
-  explicitly. Addresses without a scheme are normalised automatically (`shows.ellercomp.com`
+  dialog that appears if the URL has been cleared. There is no default. For plain HTTP on a public host name, type `http://` yourself. Addresses without a scheme are normalised automatically (`shows.ellercomp.com`
   becomes `https://shows.ellercomp.com/`, LAN/IP/local addresses default to `http://`).
 
 ## Notes

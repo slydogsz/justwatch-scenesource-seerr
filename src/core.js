@@ -140,6 +140,20 @@
     return url.toString();
   }
 
+  // Combines the separate address and port fields. The port goes in before the
+  // scheme is guessed, so "192.168.1.10" + 5055 becomes http://192.168.1.10:5055/.
+  function composeSeerrUrl(address, port) {
+    const value = String(address || "").trim();
+    const portText = String(port || "").trim();
+    if (!value) return "";
+    if (!portText) return normalizeSeerrBaseUrl(value);
+    if (!/^\d{1,5}$/.test(portText) || Number(portText) < 1 || Number(portText) > 65535) {
+      throw new Error("Port must be a number from 1 to 65535.");
+    }
+    const [, scheme = "", host, rest] = value.match(/^([a-z][a-z\d+.-]*:\/\/)?([^/?#]*)(.*)$/i);
+    return normalizeSeerrBaseUrl(`${scheme}${host.replace(/:\d*$/, "")}:${portText}${rest}`);
+  }
+
   function buildSeerrSearchUrl(baseUrl, title) {
     if (!String(title || "").trim()) throw new Error("A title is required.");
 
@@ -151,7 +165,7 @@
     return base.toString();
   }
 
-  const DEFAULT_SEERR_BASE_URL = "https://shows.ellercomp.com/";
+  const DEFAULT_SEERR_BASE_URL = "";
 
   function resolveSeerrBaseUrl(savedValue) {
     if (savedValue === undefined || savedValue === null) return DEFAULT_SEERR_BASE_URL;
@@ -272,6 +286,7 @@
     isTitlePage,
     titleFromPage,
     normalizeSeerrBaseUrl,
+    composeSeerrUrl,
     buildSeerrSearchUrl,
     resolveSeerrBaseUrl,
     defaultSeerrBaseUrl: DEFAULT_SEERR_BASE_URL,

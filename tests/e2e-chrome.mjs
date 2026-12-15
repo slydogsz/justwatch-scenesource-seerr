@@ -8,7 +8,14 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
-const extensionDir = path.join(root, "dist", "chrome");
+// Work on a copy that already holds access to the mock server, because headless
+// Chrome cannot answer the permission prompt.
+const extensionDir = fs.mkdtempSync(path.join(os.tmpdir(), "jw-seerr-ext-"));
+fs.cpSync(path.join(root, "dist", "chrome"), extensionDir, { recursive: true });
+const testManifestPath = path.join(extensionDir, "manifest.json");
+const testManifest = JSON.parse(fs.readFileSync(testManifestPath, "utf8"));
+testManifest.host_permissions.push("http://127.0.0.1/*");
+fs.writeFileSync(testManifestPath, JSON.stringify(testManifest));
 const fixture = fs.readFileSync(path.join(here, "fixtures", "scnsrc-home.html"));
 
 const chromeCandidates = [
@@ -32,7 +39,33 @@ assert.ok(fs.existsSync(path.join(extensionDir, "manifest.json")), "Run `python 
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Stand-in for the Seerr auth API, with a session cookie like the real one.
+const signedIn = (request) => /connect\.sid=test-session/.test(request.headers.cookie || "");
 const server = http.createServer((request, response) => {
+  const json = (status, body, headers = {}) => {
+    response.writeHead(status, { "content-type": "application/json", ...headers });
+    response.end(JSON.stringify(body));
+  };
+  if (request.url === "/api/v1/auth/local" && request.method === "POST") {
+    let raw = "";
+    request.on("data", (chunk) => { raw += chunk; });
+    request.on("end", () => {
+      const { email, password } = JSON.parse(raw);
+      if (email !== "test@example.test" || password !== "test-password") return json(403, { message: "Access denied." });
+      json(200, { id: 1 }, { "set-cookie": "connect.sid=test-session; Path=/; HttpOnly; SameSite=Lax" });
+    });
+    return;
+  }
+  if (request.url === "/api/v1/auth/me") {
+    return signedIn(request) ? json(200, { displayName: "Test User" }) : json(403, { error: "Please sign in." });
+  }
+  if (request.url === "/api/v1/auth/logout") {
+    return json(200, { status: "ok" }, { "set-cookie": "connect.sid=; Path=/; Max-Age=0" });
+  }
+  if (request.url === "/whoami") {
+    response.writeHead(200, { "content-type": "text/html" });
+    return response.end(`<title>${signedIn(request) ? "signed-in" : "anonymous"}</title>`);
+  }
   if (request.url === "/" || request.url.startsWith("/?")) {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     response.end(fixture);
@@ -222,6 +255,18 @@ try {
   assert.equal(bySlug("beware-boiuna-2026-720p").title, "Search Seerr for “Beware Boiuna 2026”");
   assert.equal(bySlug("it-welcome-to-derry-s00e01").title, "Search Seerr for “It Welcome to Derry”");
 
+  const extensionId = await findExtensionId();
+  assert.ok(extensionId, "unpacked extension ID could be derived for options-page tests");
+
+  async function setOptions(action) {
+    return evaluate(cdp, optionsPage.sessionId, action);
+  }
+
+  await waitFor(() => setOptions(`document.querySelector("#show-scnsrc-buttons") !== null`), { label: "options page ready" });
+  assert.equal(await setOptions(`document.querySelector("#seerr-url").value`), "", "no server is configured out of the box");
+  await setOptions(`chrome.storage.local.set({ seerrBaseUrl: "https://shows.ellercomp.com/" })`);
+  await sleep(300);
+
   const expectedClicks = [
     [0, "https://shows.ellercomp.com/search?query=The+Gilded+Age"],
     [buttons.findIndex((button) => button.title === "Search Seerr for “Resident Evil 2026”"), "https://shows.ellercomp.com/search?query=Resident+Evil+2026"],
@@ -246,16 +291,6 @@ try {
   assert.equal(buttons[17].title, "Search Seerr for “Dynamic Test Movie 2026”");
   await evaluate(cdp, page.sessionId, `document.querySelector(".content").lastElementChild.remove()`);
   await waitFor(async () => (await buttonSnapshot(page)).length === 17, { label: "button cleanup after post removal" });
-
-  const extensionId = await findExtensionId();
-  assert.ok(extensionId, "unpacked extension ID could be derived for options-page tests");
-
-  async function setOptions(action) {
-    return evaluate(cdp, optionsPage.sessionId, action);
-  }
-
-  const initialUrl = await waitFor(() => setOptions(`document.querySelector("#seerr-url").value || null`), { label: "options URL to load" });
-  assert.equal(initialUrl, "https://shows.ellercomp.com/");
 
   // Changing the Seerr URL in options updates the button target.
   await setOptions(`(() => {
@@ -299,7 +334,7 @@ try {
     return Boolean(dialog && !dialog.hidden);
   })()`), { timeout: 3000, label: "setup dialog to open" });
   const dialogValue = await evaluate(cdp, page.sessionId, `document.querySelector("[data-jw-seerr-dialog]").shadowRoot.querySelector("input").value`);
-  assert.equal(dialogValue, "https://shows.ellercomp.com/");
+  assert.equal(dialogValue, "");
   assert.equal((await cdp.send("Target.getTargets")).targetInfos.some((target) => !beforeDialogClick.has(target.targetId) && target.type === "page" && target.url && target.url !== "about:blank"), false);
 
   const beforeDialog = new Set((await cdp.send("Target.getTargets")).targetInfos.map((target) => target.targetId));
@@ -317,11 +352,46 @@ try {
   assert.equal(await evaluate(cdp, page.sessionId, `document.querySelector("[data-jw-seerr-dialog]").hidden`), true);
   await waitFor(async () => (await setOptions(`chrome.storage.local.get("seerrBaseUrl").then((settings) => settings.seerrBaseUrl)`)) === "http://dialog.example/", { label: "dialog URL to be saved" });
 
+  // Address + port fields, then sign-in, sign-out and a refused password.
+  const fill = (values, then) => setOptions(`(() => {
+    for (const [id, value] of Object.entries(${JSON.stringify(values)})) {
+      const input = document.getElementById(id);
+      input.value = value;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    ${then || ""}
+  })()`);
+  const click = (expression) => cdp.send("Runtime.evaluate", { expression, userGesture: true }, optionsPage.sessionId);
+  const authText = (text) => waitFor(() => setOptions(`document.querySelector("#auth-status").textContent.includes(${JSON.stringify(text)})`), { label: text });
+  const tabTitle = async () => {
+    const tab = await openPage(`http://127.0.0.1:${serverPort}/whoami`);
+    const title = await waitFor(() => evaluate(cdp, tab.sessionId, "document.title"), { label: "whoami title" });
+    await cdp.send("Target.closeTarget", { targetId: tab.targetId });
+    return title;
+  };
+
+  await fill({ "seerr-url": "127.0.0.1", "seerr-port": String(serverPort) });
+  await waitFor(async () => (await setOptions(`chrome.storage.local.get("seerrBaseUrl").then((s) => s.seerrBaseUrl)`)) === `http://127.0.0.1:${serverPort}/`, { label: "address and port saved" });
+  await fill({ "auth-user": "test@example.test", "auth-password": "wrong" });
+  await click(`document.querySelector("#signin-form").requestSubmit()`);
+  await authText("Sign-in refused");
+  await fill({ "auth-password": "test-password" });
+  await click(`document.querySelector("#signin-form").requestSubmit()`);
+  await authText("Signed in as Test User");
+  assert.equal(await setOptions(`document.querySelector("#auth-password").value`), "");
+  assert.equal(await setOptions(`chrome.storage.local.get(null).then((s) => JSON.stringify(s).includes("test-password"))`), false, "password must not be stored");
+  assert.equal(await tabTitle(), "signed-in", "a normal tab shares the extension's session");
+  await click(`document.querySelector("#sign-out").click()`);
+  await authText("Not signed in");
+  assert.equal(await tabTitle(), "anonymous");
+
   console.log("Chrome end-to-end test passed (17 post buttons, title cleaning, live settings, setup dialog).");
 } finally {
   try { cdp?.close(); } catch { /* ignore */ }
   try { chrome.kill(); } catch { /* ignore */ }
   server.close();
+  fs.rmSync(extensionDir, { recursive: true, force: true });
   await sleep(300);
   try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch { /* ignore */ }
 }

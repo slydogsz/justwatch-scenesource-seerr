@@ -60,8 +60,7 @@ Season and episode markers (`S04E01`, `S02`, `1x02`, `Season 4`) and dot-separat
 
 ### Works with your own Seerr
 
-Enter your Seerr base URL once. The add-on comes pre-filled with `https://shows.ellercomp.com/` —
-change it to your own server any time in the popup, the settings page or the first-run dialog.
+Enter your Seerr base URL once. Type a URL, host name or IP address and port in the settings page, the popup or the first-run dialog. Signing in to Seerr from the settings page is optional, and your password is not saved.
 The URL is stored only in your browser. The toolbar popup shows the title on the current page and
 opens Seerr in one click, and each site's buttons can be switched on or off separately.
 
@@ -97,13 +96,13 @@ GitHub Pages copy of `store/privacy-policy.html`; see "Hosting the privacy polic
 **Notes for reviewers**
 
 ```
-JustWatch & SceneSource Add to Seerr adds an "Open in Seerr" button to justwatch.com title pages and to posts on scnsrc.me. Clicking the button opens the user's configured Seerr search page in a new tab (for example https://shows.ellercomp.com/search?query=The+Gilded+Age). The add-on makes no API calls and fetches nothing itself; it only opens that URL in a new tab. The only stored settings are the Seerr base URL and the button toggles (storage.local). No data is collected or transmitted to the developer, and the code is plain unminified JavaScript, so no source package is needed.
+JustWatch & SceneSource Add to Seerr adds an "Open in Seerr" button to justwatch.com title pages and to posts on scnsrc.me. Clicking the button opens the user's configured Seerr search page in a new tab (for example https://shows.ellercomp.com/search?query=The+Gilded+Age). The only API calls are optional sign-in, sign-out and status checks to the user's own Seerr server, made from the settings page. The password is not stored. The only stored settings are the Seerr base URL and the button toggles (storage.local). No data is collected by or transmitted to the developer, and the code is plain unminified JavaScript, so no source package is needed.
 ```
 
 **Release notes** (first version)
 
 ```
-First public release: "Open in Seerr" button on JustWatch title pages and next to every SceneSource post; release-tag cleanup so Seerr is searched for the show or movie name; configurable Seerr URL (pre-filled with https://shows.ellercomp.com/); toolbar popup; separate on/off toggle per site.
+First public release: "Open in Seerr" button on JustWatch title pages and next to every SceneSource post; release-tag cleanup so Seerr is searched for the show or movie name; configurable Seerr URL (address or IP and port); toolbar popup; separate on/off toggle per site.
 ```
 
 ## Step 3 — Submit
