@@ -121,7 +121,7 @@ for the store dashboards is
 
 - **SceneSource** – browse <https://www.scnsrc.me/> or any category/search/archive page and click
   **Open in Seerr** next to the post title. A new tab opens
-  `https://shows.ellercomp.com/search?query=<cleaned title>`; pick the matching movie/show and
+  `https://seerr.example.com/search?query=<cleaned title>`; pick the matching movie/show and
   request it (and choose seasons for TV) as usual.
 - **JustWatch** – on a movie or TV title page, click the floating **Open in Seerr** button in the
   bottom-right corner, or use the toolbar popup's **Open in Seerr** button.
@@ -129,8 +129,8 @@ for the store dashboards is
   cleaned title and can open Seerr too. On a listing page with multiple posts, use the per-post
   buttons.
 - **Changing the Seerr URL** – edit it in the toolbar popup, the extension settings page, or the
-  dialog that appears if the URL has been cleared. There is no default. For plain HTTP on a public host name, type `http://` yourself. Addresses without a scheme are normalised automatically (`shows.ellercomp.com`
-  becomes `https://shows.ellercomp.com/`, LAN/IP/local addresses default to `http://`).
+  dialog that appears if the URL has been cleared. There is no default. For plain HTTP on a public host name, type `http://` yourself. Addresses without a scheme are normalised automatically (`seerr.example.com`
+  becomes `https://seerr.example.com/`, LAN/IP/local addresses default to `http://`).
 
 ## Notes
 

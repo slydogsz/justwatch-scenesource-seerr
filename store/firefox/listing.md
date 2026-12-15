@@ -96,7 +96,7 @@ GitHub Pages copy of `store/privacy-policy.html`; see "Hosting the privacy polic
 **Notes for reviewers**
 
 ```
-JustWatch & SceneSource Add to Seerr adds an "Open in Seerr" button to justwatch.com title pages and to posts on scnsrc.me. Clicking the button opens the user's configured Seerr search page in a new tab (for example https://shows.ellercomp.com/search?query=The+Gilded+Age). The only API calls are optional sign-in, sign-out and status checks to the user's own Seerr server, made from the settings page. The password is not stored. The only stored settings are the Seerr base URL and the button toggles (storage.local). No data is collected by or transmitted to the developer, and the code is plain unminified JavaScript, so no source package is needed.
+JustWatch & SceneSource Add to Seerr adds an "Open in Seerr" button to justwatch.com title pages and to posts on scnsrc.me. Clicking the button opens the user's configured Seerr search page in a new tab (for example https://seerr.example.com/search?query=The+Gilded+Age). The only API calls are optional sign-in, sign-out and status checks to the user's own Seerr server, made from the settings page. The password is not stored. The only stored settings are the Seerr base URL and the button toggles (storage.local). No data is collected by or transmitted to the developer, and the code is plain unminified JavaScript, so no source package is needed.
 ```
 
 **Release notes** (first version)

@@ -11,7 +11,7 @@ you can jump to a search on your own Seerr instance.
 The extension saves two kinds of settings in your browser's local extension storage
 (`storage.local`):
 
-- your Seerr base URL (for example `https://shows.ellercomp.com/`), and
+- your Seerr base URL (for example `https://seerr.example.com/`), and
 - whether the JustWatch and SceneSource buttons are shown.
 
 These settings stay on your device. They are not synced, sent or shared with the developer or
@@ -21,7 +21,7 @@ any third party.
 
 The extension reads the title of the JustWatch page or SceneSource post you are viewing, cleans
 release tags from it (for SceneSource), and builds a Seerr search link such as
-`https://shows.ellercomp.com/search?query=The+Gilded+Age`. It then opens that link in a new
+`https://seerr.example.com/search?query=The+Gilded+Age`. It then opens that link in a new
 tab. The request goes directly from your browser to the Seerr server you configured; the
 extension does not send the title anywhere else.
 

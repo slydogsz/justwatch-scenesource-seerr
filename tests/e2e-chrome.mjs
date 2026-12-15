@@ -264,13 +264,13 @@ try {
 
   await waitFor(() => setOptions(`document.querySelector("#show-scnsrc-buttons") !== null`), { label: "options page ready" });
   assert.equal(await setOptions(`document.querySelector("#seerr-url").value`), "", "no server is configured out of the box");
-  await setOptions(`chrome.storage.local.set({ seerrBaseUrl: "https://shows.ellercomp.com/" })`);
+  await setOptions(`chrome.storage.local.set({ seerrBaseUrl: "https://seerr.example.com/" })`);
   await sleep(300);
 
   const expectedClicks = [
-    [0, "https://shows.ellercomp.com/search?query=The+Gilded+Age"],
-    [buttons.findIndex((button) => button.title === "Search Seerr for “Resident Evil 2026”"), "https://shows.ellercomp.com/search?query=Resident+Evil+2026"],
-    [buttons.findIndex((button) => button.title === "Search Seerr for “Maigret 2025”"), "https://shows.ellercomp.com/search?query=Maigret+2025"],
+    [0, "https://seerr.example.com/search?query=The+Gilded+Age"],
+    [buttons.findIndex((button) => button.title === "Search Seerr for “Resident Evil 2026”"), "https://seerr.example.com/search?query=Resident+Evil+2026"],
+    [buttons.findIndex((button) => button.title === "Search Seerr for “Maigret 2025”"), "https://seerr.example.com/search?query=Maigret+2025"],
   ];
   for (const [index, expectedUrl] of expectedClicks) {
     const openedUrl = await clickButton(page, index);

@@ -163,9 +163,8 @@ If you change the contact email, edit `store/privacy-policy.html` before hosting
 - **Trademarks:** the name uses JustWatch and SceneSource descriptively, and the descriptions and
   privacy page include the non-affiliation disclaimer. The original JustWatch Add to Seerr
   extension is itself live on both stores with a similar name.
-- **Default URL:** both listings state that the Seerr URL is pre-filled with
-  `https://shows.ellercomp.com/` and can be changed.
-- **Screenshots** show the current 0.3.0 UI and match the published package.
+- **Default URL:** there is none; the user enters their own Seerr address.
+- **Screenshots:** the settings and popup images show the 0.4.0 UI; check the others before publishing.
 
 ## After Publishing
 

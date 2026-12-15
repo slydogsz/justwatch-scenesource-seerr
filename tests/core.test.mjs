@@ -9,21 +9,21 @@ test("resolveSeerrBaseUrl falls back to the configured default only when nothing
   assert.equal(core.resolveSeerrBaseUrl(undefined), "");
   assert.equal(core.resolveSeerrBaseUrl(null), "");
   assert.equal(core.resolveSeerrBaseUrl(""), "");
-  assert.equal(core.resolveSeerrBaseUrl("  http://shows.ellercomp.com/  "), "http://shows.ellercomp.com/");
+  assert.equal(core.resolveSeerrBaseUrl("  http://seerr.example.com/  "), "http://seerr.example.com/");
 });
 
 test("Seerr search URLs build correctly", () => {
-  assert.equal(core.normalizeSeerrBaseUrl("shows.ellercomp.com"), "https://shows.ellercomp.com/");
-  assert.equal(core.normalizeSeerrBaseUrl("http://shows.ellercomp.com/"), "http://shows.ellercomp.com/");
+  assert.equal(core.normalizeSeerrBaseUrl("seerr.example.com"), "https://seerr.example.com/");
+  assert.equal(core.normalizeSeerrBaseUrl("http://seerr.example.com/"), "http://seerr.example.com/");
   assert.equal(
-    core.buildSeerrSearchUrl("https://shows.ellercomp.com/", "The Gilded Age"),
-    "https://shows.ellercomp.com/search?query=The+Gilded+Age"
+    core.buildSeerrSearchUrl("https://seerr.example.com/", "The Gilded Age"),
+    "https://seerr.example.com/search?query=The+Gilded+Age"
   );
   assert.equal(
-    core.buildSeerrSearchUrl("http://shows.ellercomp.com/seerr", "Resident Evil 2026"),
-    "http://shows.ellercomp.com/seerr/search?query=Resident+Evil+2026"
+    core.buildSeerrSearchUrl("http://seerr.example.com/seerr", "Resident Evil 2026"),
+    "http://seerr.example.com/seerr/search?query=Resident+Evil+2026"
   );
-  assert.throws(() => core.buildSeerrSearchUrl("https://shows.ellercomp.com/", "   "));
+  assert.throws(() => core.buildSeerrSearchUrl("https://seerr.example.com/", "   "));
 });
 
 test("existing JustWatch helpers keep working", () => {
